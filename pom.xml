@@ -28,6 +28,9 @@
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <!-- Clase que ejecuta exec:java por defecto; se puede sobrescribir con
+             -Dexec.mainClass=... para las demostraciones de cada fase. -->
+        <exec.mainClass>ec.edu.espe.pa.reactivo.App</exec.mainClass>
     </properties>
 
     <dependencyManagement>
@@ -92,7 +95,8 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.5.0</version>
                 <configuration>
-                    <mainClass>ec.edu.espe.pa.reactivo.App</mainClass>
+                    <!-- Toma el valor de la propiedad para permitir -Dexec.mainClass -->
+                    <mainClass>${exec.mainClass}</mainClass>
                 </configuration>
             </plugin>
         </plugins>

@@ -83,3 +83,82 @@ JDK 21. No se modifico la configuracion global del equipo.
 ### Commit
 
 `fase1: configuracion del proyecto Maven y Reactor`
+
+---
+
+## Fase 2. Demostracion de Mono, Flux, senales y cancelacion
+
+**Fecha y hora:** 2026-12-07 21:41 (America/Guayaquil)
+
+### Actividades
+
+1. Se creo `Demostracion.java` con tres bloques: perezosidad, senales de datos
+   y error, y posicion de `doOnCancel` respecto a `take(n)`.
+2. Se ajusto `pom.xml` para que `exec-maven-plugin` use la propiedad
+   `${exec.mainClass}` (con valor por defecto `App`). Sin este cambio,
+   `-Dexec.mainClass` no sobrescribia la clase configurada y Maven intentaba
+   ejecutar `App`, que aun no existia.
+3. Se ejecuto la demostracion y se guardo la salida completa.
+
+### Comando ejecutado
+
+```powershell
+& $mvn -q compile exec:java '-Dexec.mainClass=ec.edu.espe.pa.reactivo.Demostracion'
+```
+
+### Prediccion / hipotesis
+
+- "Mono definido" debia aparecer antes que `onSubscribe`, porque definir no
+  suscribe.
+- `onSubscribe` debia correr en `main` (la suscripcion la hace main), y el
+  valor de `Mono.delay` debia llegar en un hilo `parallel-N`.
+- El Flux de numeros debia emitir 10 y 20, luego `onError`, sin `onComplete`.
+- Con `doOnCancel` antes de `take(1)` debia verse la cancelacion; despues de
+  `take(1)`, no.
+
+### Resultado observado
+
+```
+=== 1) Monos y Flux: definir no ejecuta ===
+Mono definido; todavia no hay suscripcion
+
+=== 2) Suscripcion: la canalizacion se enciende ===
+onSubscribe en ec.edu.espe.pa.reactivo.Demostracion.main()
+main sigue libre mientras corre la demora
+onNext 10
+onNext 20
+onError falla en 3
+Recibido: hola desde parallel-1
+```
+
+La hipotesis se cumplio. Ademas se observo que el Flux sincrono termino
+(con error) antes de que llegara el valor retrasado del Mono, porque `main`
+siguio ejecutando mientras `Mono.delay` contaba en segundo plano.
+
+### Diferencia relevante con la guia
+
+La guia sugiere que con `take(3)` no se cancela nada. En Reactor 3.8.9 se
+observo lo contrario: al recibir el tercer elemento, `take(3)` ya alcanzo su
+limite y cancela aguas arriba; por eso `doOnCancel` se ejecuta:
+
+```
+--- c) take(3): alcanza el limite y cancela aguas arriba ---
+A
+B
+C
+cancelacion observada al alcanzar el limite
+```
+
+Para mostrar un caso sin cancelacion se agrego `take(4)`: la fuente solo tiene
+tres elementos y termina con `onComplete` antes de que se alcance el limite,
+asi que no hay cancelacion. Esta diferencia se documenta tal como se observo,
+sin modificar la conclusion de la guia sobre la posicion de los operadores.
+
+### Evidencia generada
+
+- `evidencias/demostracion.txt` (salida completa de la demostracion)
+
+### Commit
+
+`fase2: demostracion de Mono Flux y senales`
+

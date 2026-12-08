@@ -1,0 +1,26 @@
+=== 1) Monos y Flux: definir no ejecuta ===
+Mono definido; todavia no hay suscripcion
+
+=== 2) Suscripcion: la canalizacion se enciende ===
+onSubscribe en ec.edu.espe.pa.reactivo.Demostracion.main()
+main sigue libre mientras corre la demora
+onNext 10
+onNext 20
+onError falla en 3
+Recibido: hola desde parallel-1
+
+=== 3) Posicion de doOnCancel respecto a take(1) ===
+--- a) doOnCancel antes de take(1): debe observarse ---
+A
+cancelacion observada
+--- b) doOnCancel despues de take(1): no debe observarse ---
+A
+--- c) take(3): alcanza el limite y cancela aguas arriba ---
+A
+B
+C
+cancelacion observada al alcanzar el limite
+--- d) take(4): la fuente completa antes; no hay cancelacion ---
+A
+B
+C
