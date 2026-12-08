@@ -162,3 +162,67 @@ sin modificar la conclusion de la guia sobre la posicion de los operadores.
 
 `fase2: demostracion de Mono Flux y senales`
 
+---
+
+## Fase 3. Modelo de incidencias y sistema de trazas
+
+**Fecha y hora:** 2026-12-07 21:47 (America/Guayaquil)
+
+### Actividades
+
+1. Se creo el enum `EstadoIncidencia` con ABIERTA, EN_PROCESO y CERRADA.
+2. Se creo el record `Incidencia`, con validacion de id y estado mediante
+   `Objects.requireNonNull` y el metodo `resumen()` con formato `ID - ESTADO`.
+3. Se creo la clase `Traza`, que usa:
+   - un `Scheduler` de Reactor como reloj (real en la App, virtual en pruebas);
+   - una `CopyOnWriteArrayList` para registrar desde varios hilos;
+   - un formato de columnas con anchos fijos.
+4. Se creo `DemoFase3Traza` como verificacion reproducible de la fase. La guia
+   pide un main temporal; se conserva como demo para que la evidencia se pueda
+   regenerar. No se agregan pruebas JUnit en esta fase para mantener las siete
+   pruebas obligatorias de la Fase 7.
+5. Se normalizo el nombre del hilo terminado en `.main()` a `main`. El plugin
+   `exec:java` ejecuta main en un hilo llamado
+   `clase.main()`; sin normalizar, la traza mostraba ese nombre largo.
+
+### Comando ejecutado
+
+```powershell
+& $mvn -q compile exec:java '-Dexec.mainClass=ec.edu.espe.pa.reactivo.demo.DemoFase3Traza'
+```
+
+### Prediccion / hipotesis
+
+`new Incidencia("INC-002", EN_PROCESO).resumen()` debia devolver
+`INC-002 - EN_PROCESO`; los datos nulos debian lanzar
+`NullPointerException`; las dos lineas de traza debian tener las mismas
+columnas y `t` no debia disminuir.
+
+### Resultado observado
+
+```
+resumen() -> INC-002 - EN_PROCESO
+id nulo rechazado: El id es obligatorio
+estado nulo rechazado: El estado es obligatorio
+escenario=PRUEBA | evento=SUSCRIPCION          | id=-        | t=   0 ms | hilo=main
+escenario=PRUEBA | evento=DATO_EMITIDO         | id=INC-001  | t= 241 ms | hilo=parallel-1 | detalle=INC-001 - ABIERTA
+Verificacion Fase 3 correcta: columnas completas y t no disminuye.
+```
+
+Todas las comprobaciones pasaron. Se observo un detalle: la demora solicitada
+fue de 10 ms y la traza marco 241 ms. Al medir por separado se comprobo que la
+**primera** llamada a `Mono.delay` en una JVM nueva tarda unos 400 ms por la
+inicializacion interna de Reactor; las siguientes llamadas respetan la demora
+(por ejemplo, 210 ms para una demora de 200 ms). No es un bloqueo ni un error
+del codigo: es costo de arranque. En las trazas reales, la primera consulta
+puede mostrar ese sobrecosto y las siguientes creceran de 200 en 200 ms.
+
+### Evidencia generada
+
+- `evidencias/fase3-traza.txt`
+
+### Commit
+
+`fase3: modelo de incidencias y sistema de trazas`
+
+

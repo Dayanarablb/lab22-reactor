@@ -1,0 +1,6 @@
+resumen() -> INC-002 - EN_PROCESO
+id nulo rechazado: El id es obligatorio
+estado nulo rechazado: El estado es obligatorio
+escenario=PRUEBA | evento=SUSCRIPCION          | id=-        | t=   0 ms | hilo=main
+escenario=PRUEBA | evento=DATO_EMITIDO         | id=INC-001  | t= 241 ms | hilo=parallel-1 | detalle=INC-001 - ABIERTA
+Verificacion Fase 3 correcta: columnas completas y t no disminuye.
