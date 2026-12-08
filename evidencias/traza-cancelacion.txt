@@ -1,0 +1,13 @@
+escenario=CANCELACION | evento=SUSCRIPCION          | id=-        | t= 289 ms | hilo=main
+escenario=CANCELACION | evento=INICIO_CONSULTA      | id=INC-001  | t= 305 ms | hilo=main
+escenario=CANCELACION | evento=MAIN_LIBRE           | id=-        | t= 317 ms | hilo=main
+escenario=CANCELACION | evento=DATO_EMITIDO         | id=INC-001  | t= 538 ms | hilo=parallel-1 | detalle=INC-001 - ABIERTA
+escenario=CANCELACION | evento=CONSUMIDOR_RECIBE    | id=INC-001  | t= 538 ms | hilo=parallel-1 | detalle=INC-001 - ABIERTA
+escenario=CANCELACION | evento=CANCELACION          | id=-        | t= 539 ms | hilo=parallel-1
+escenario=CANCELACION | evento=CONSUMIDOR_CANCELA   | id=-        | t= 539 ms | hilo=parallel-1
+escenario=CANCELACION | evento=FIN_OBSERVACION      | id=-        | t=1147 ms | hilo=main
+
+# --- Lectura de la evidencia (comentario agregado despues de la ejecucion) ---
+# 1) Solo se emite INC-001; no aparece INICIO_CONSULTA de INC-002.
+# 2) CANCELACION se registra antes que CONSUMIDOR_CANCELA: la senal sube al upstream y doOnCancel corre dentro de cancel().
+# 3) FIN_OBSERVACION, 600 ms despues, sin datos nuevos; no hay FINALIZACION porque no hubo onComplete.

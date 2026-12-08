@@ -361,6 +361,95 @@ su salida se anexara a `evidencias/fase5-flux.txt`.
 
 `fase5: implementacion del flujo reactivo con Flux y concatMap`
 
+---
+
+## Fase 6. Ejecucion de los tres escenarios con trazas
+
+**Fecha y hora:** 2026-12-07 22:01 (America/Guayaquil)
+
+### Actividades
+
+1. Se creo `App` con el switch EXITO / ERROR / CANCELACION:
+   - EXITO: modo NORMAL, sin cancelar;
+   - ERROR: modo FALLO_INC_002, sin cancelar;
+   - CANCELACION: modo NORMAL, cancelando tras la primera linea.
+2. Se implemento un `BaseSubscriber` con `hookOnNext`, `hookOnComplete`,
+   `hookOnError`, `hookOnCancel` y `hookFinally`.
+3. Se ejecutaron los tres escenarios y se guardo una traza por escenario.
+4. Se agregaron, al final de cada archivo, tres comentarios de lectura que
+   senalan las lineas clave de la evidencia (no forman parte de la salida del
+   programa).
+
+### Prediccion / hipotesis antes de ejecutar
+
+- **EXITO:** tres datos en orden, luego FINALIZACION y CONSUMIDOR_COMPLETA.
+- **ERROR:** linea de INC-001, error de INC-002 y **ninguna** linea de
+  INC-003; no debe aparecer FINALIZACION.
+- **CANCELACION:** solo INC-001; no debe aparecer `INICIO_CONSULTA` de
+  INC-002 ni FINALIZACION; `CANCELACION` debe registrarse antes que
+  `CONSUMIDOR_CANCELA`; tras 600 ms, FIN_OBSERVACION sin datos nuevos.
+
+### Comandos ejecutados
+
+```powershell
+& $mvn -q compile exec:java '-Dexec.args=EXITO'       > evidencias/traza-exito.txt
+& $mvn -q compile exec:java '-Dexec.args=ERROR'       > evidencias/traza-error.txt
+& $mvn -q compile exec:java '-Dexec.args=CANCELACION' > evidencias/traza-cancelacion.txt
+```
+
+### Resultado observado (extractos)
+
+EXITO (13 lineas): los tres resumenes, FINALIZACION y CONSUMIDOR_COMPLETA.
+El primer `DATO_EMITIDO` de INC-001 ocurrio a 618 ms por el costo de arranque
+de Reactor; los siguientes crecieron ~210 ms. `MAIN_LIBRE` aparecio a 369 ms,
+inmediatamente despues de la suscripcion, antes de cualquier dato.
+
+ERROR (8 lineas, sin INC-003):
+
+```
+escenario=ERROR | evento=INICIO_CONSULTA      | id=INC-002  | t= 634 ms | hilo=parallel-1
+escenario=ERROR | evento=ERROR                | id=-        | t= 847 ms | hilo=parallel-2 | detalle=IllegalStateException: Consulta fallida: INC-002
+escenario=ERROR | evento=CONSUMIDOR_ERROR     | id=-        | t= 847 ms | hilo=parallel-2 | detalle=IllegalStateException: Consulta fallida: INC-002
+```
+
+CANCELACION (8 lineas, sin INC-002):
+
+```
+escenario=CANCELACION | evento=CONSUMIDOR_RECIBE    | id=INC-001  | t= 538 ms | hilo=parallel-1 | detalle=INC-001 - ABIERTA
+escenario=CANCELACION | evento=CANCELACION          | id=-        | t= 539 ms | hilo=parallel-1
+escenario=CANCELACION | evento=CONSUMIDOR_CANCELA   | id=-        | t= 539 ms | hilo=parallel-1
+escenario=CANCELACION | evento=FIN_OBSERVACION      | id=-        | t=1147 ms | hilo=main
+```
+
+Todas las predicciones se cumplieron.
+
+### Explicacion de los eventos clave
+
+- **Orden de cancelacion:** al recibir INC-001, `hookOnNext` llama a
+  `cancel()`. Esa llamada viaja aguas arriba y ejecuta el `doOnCancel` del
+  flujo, que registra `CANCELACION`; cuando `cancel()` retorna, el
+  `BaseSubscriber` ejecuta `hookOnCancel` y registra `CONSUMIDOR_CANCELA`.
+  Por eso CANCELACION aparece primero.
+- **Sin FINALIZACION en la cancelacion:** la cancelacion no es un
+  `onComplete`; el flujo no termina normalmente, el consumidor decide dejar
+  de pedir datos.
+- **Sin INC-003 en el error:** `onError` es terminal. Al fallar INC-002, el
+  `concatMap` no inicia la consulta de INC-003.
+- **Hilos:** la suscripcion y las escrituras de main ocurren en `main`; los
+  datos y las senales terminales llegan en `parallel-N`, porque `Mono.delay`
+  usa `Schedulers.parallel()`.
+
+### Evidencias generadas
+
+- `evidencias/traza-exito.txt`
+- `evidencias/traza-error.txt`
+- `evidencias/traza-cancelacion.txt`
+
+### Commit
+
+`fase6: ejecucion de escenarios de exito error y cancelacion`
+
+
 
 
 

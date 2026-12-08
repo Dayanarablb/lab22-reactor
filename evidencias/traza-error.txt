@@ -1,0 +1,13 @@
+escenario=ERROR | evento=SUSCRIPCION          | id=-        | t= 321 ms | hilo=main
+escenario=ERROR | evento=INICIO_CONSULTA      | id=INC-001  | t= 366 ms | hilo=main
+escenario=ERROR | evento=MAIN_LIBRE           | id=-        | t= 395 ms | hilo=main
+escenario=ERROR | evento=DATO_EMITIDO         | id=INC-001  | t= 632 ms | hilo=parallel-1 | detalle=INC-001 - ABIERTA
+escenario=ERROR | evento=CONSUMIDOR_RECIBE    | id=INC-001  | t= 632 ms | hilo=parallel-1 | detalle=INC-001 - ABIERTA
+escenario=ERROR | evento=INICIO_CONSULTA      | id=INC-002  | t= 634 ms | hilo=parallel-1
+escenario=ERROR | evento=ERROR                | id=-        | t= 847 ms | hilo=parallel-2 | detalle=IllegalStateException: Consulta fallida: INC-002
+escenario=ERROR | evento=CONSUMIDOR_ERROR     | id=-        | t= 847 ms | hilo=parallel-2 | detalle=IllegalStateException: Consulta fallida: INC-002
+
+# --- Lectura de la evidencia (comentario agregado despues de la ejecucion) ---
+# 1) INC-001 se emite normalmente: el fallo ocurre en la segunda consulta.
+# 2) ERROR con IllegalStateException: Consulta fallida: INC-002 y CONSUMIDOR_ERROR: senal terminal de error.
+# 3) No hay ninguna linea de INC-003 ni FINALIZACION: onError es terminal y excluyente con onComplete.
