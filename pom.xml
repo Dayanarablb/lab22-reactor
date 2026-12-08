@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Laboratorio 2.2 - Project Reactor
+  Proyecto Java de consola (sin Spring) que demuestra flujos asincronos:
+  Mono, Flux, concatMap, map, Mono.delay, operadores doOn* y pruebas
+  con StepVerifier.
+
+  El BOM de Reactor (reactor-bom 2025.0.9) centraliza las versiones de
+  reactor-core y reactor-test, por eso esas dependencias se declaran sin
+  <version>. JUnit Jupiter 5.11.4 se declara de forma explicita.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>ec.edu.espe.pa</groupId>
+    <artifactId>lab22-reactor-bautista</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>lab22-reactor-bautista</name>
+    <description>Laboratorio 2.2: flujos asincronos con Project Reactor</description>
+
+    <properties>
+        <!-- Se compila con Java 21, tal como exige la guia -->
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <!--
+              BOM: fija versiones compatibles entre si. Debe declararse con
+              <type>pom</type> y <scope>import</scope>; de lo contrario las
+              dependencias de Reactor quedarian sin version.
+            -->
+            <dependency>
+                <groupId>io.projectreactor</groupId>
+                <artifactId>reactor-bom</artifactId>
+                <version>2025.0.9</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <!-- Núcleo de Project Reactor: Mono, Flux y operadores -->
+        <dependency>
+            <groupId>io.projectreactor</groupId>
+            <artifactId>reactor-core</artifactId>
+        </dependency>
+
+        <!-- StepVerifier y PublisherProbe: solo se usan en pruebas -->
+        <dependency>
+            <groupId>io.projectreactor</groupId>
+            <artifactId>reactor-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- JUnit Jupiter 5: motor de pruebas -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.11.4</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Plugin de compilacion con la version de Java indicada -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+
+            <!-- Surefire 3.x es necesario para que JUnit 5 sea detectado -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+            </plugin>
+
+            <!-- Permite ejecutar la App de consola con mvn exec:java -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <mainClass>ec.edu.espe.pa.reactivo.App</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

@@ -1,0 +1,7 @@
+Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)
+Maven home: C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.3\plugins\maven-plugin\lib\maven3
+Java version: 21.0.13.1, vendor: Microsoft, runtime: C:\Program Files\Microsoft\jdk-21.0.13.103-hotspot
+Default locale: es_EC, platform encoding: UTF-8
+OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"
+
+--- mvn dependency:tree -Dincludes=io.projectreactor ---
