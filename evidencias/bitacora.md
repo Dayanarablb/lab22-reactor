@@ -449,6 +449,95 @@ Todas las predicciones se cumplieron.
 
 `fase6: ejecucion de escenarios de exito error y cancelacion`
 
+---
+
+## Fase 7. Pruebas automatizadas con StepVerifier y tiempo virtual
+
+**Fecha y hora:** 2026-12-07 21:55 a 21:57 (America/Guayaquil)
+
+### Actividades
+
+1. Se completo `FlujoResumenesTest` (3 pruebas):
+   - exito: tres lineas en orden, `expectNoEvent` de 199 ms entre consultas,
+     `thenAwait(1 ms)`, `expectComplete`;
+   - error: INC-001, luego `expectErrorSatisfies` con
+     `IllegalStateException` y el mensaje exacto; se comprueba que la traza no
+     menciona INC-003 y que no hay FINALIZACION;
+   - cancelacion: `expectNext(INC-001)`, `thenCancel()`,
+     `PublisherProbe.assertWasSubscribed()` y `assertWasCancelled()`; se
+     comprueba que no se inicio INC-002 y que `doOnCancel` registro
+     CANCELACION.
+2. Se completo `ServicioIncidenciasTest` (3 pruebas):
+   - demora de 200 ms desde la suscripcion;
+   - error de INC-002 despues de la demora;
+   - definir la consulta sin suscribirse deja la traza vacia.
+3. Se mantuvo `ReactorDisponibleTest` (1 prueba) de la Fase 1.
+4. Se ejecuto la prueba de mutacion: `concatMap` se sustituyo temporalmente
+   por `flatMap`, se ejecutaron las pruebas, se guardo el fallo y se restauro
+   `concatMap`.
+5. Se ejecuto `mvn clean test` con la implementacion restaurada.
+
+### Resultado de `mvn clean test`
+
+```
+[INFO] Running ec.edu.espe.pa.reactivo.FlujoResumenesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running ec.edu.espe.pa.reactivo.ReactorDisponibleTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running ec.edu.espe.pa.reactivo.ServicioIncidenciasTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Results:
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+```
+
+En tiempo virtual las trazas de las pruebas muestran los eventos en
+`hilo=main`: el `VirtualTimeScheduler` ejecuta las tareas simuladas en el hilo
+de la prueba, no en `parallel-N`. Los tiempos si son los esperados: 0, 200,
+400 y 600 ms.
+
+### Prueba de mutacion (flatMap en lugar de concatMap)
+
+Comando: `mvn clean test`. Resultado: **BUILD FAILURE** con 3 pruebas fallidas
+(la guia anticipaba al menos exito y cancelacion):
+
+```
+[ERROR] Failures:
+[ERROR]   FlujoResumenesTest.cancelacionTrasLaPrimeraLineaLlegaALaFuente:140
+          La cancelacion debio impedir el inicio de INC-002
+[ERROR]   FlujoResumenesTest.errorEnInc002SePropagaYNoSeEmiteInc003:101
+          Unexpected error during a no-event expectation:
+          java.lang.IllegalStateException: Consulta fallida: INC-002
+[ERROR]   FlujoResumenesTest.exitoEmiteLasTresLineasEnOrdenYCompleta:74
+          Unexpected completion during a no-event expectation
+[ERROR] Tests run: 7, Failures: 3, Errors: 0, Skipped: 0
+```
+
+Con `flatMap`, las tres consultas arrancan al mismo tiempo. Por eso:
+- el exito falla en `expectNoEvent`, porque los datos llegan juntos;
+- el error falla, porque el error de INC-002 aparece durante la espera sin
+  eventos;
+- la cancelacion falla, porque INC-002 ya se habia iniciado y la traza lo
+  demuestra.
+
+La salida de la demo con flatMap se anexo a `evidencias/fase5-flux.txt`:
+los tres `INICIO_CONSULTA` aparecen casi al mismo tiempo y los tres
+`DATO_EMITIDO` llegan juntos.
+
+Despues se restauro `concatMap` y se volvio a ejecutar `mvn clean test`:
+7 pruebas correctas y `BUILD SUCCESS`.
+
+### Evidencias generadas
+
+- `evidencias/mvn-test.txt` (salida final con 7 pruebas)
+- `evidencias/mutacion-flatmap.txt` (fallo completo de la mutacion)
+- `evidencias/fase5-flux.txt` (parte con concatMap y parte con flatMap)
+
+### Commit
+
+`fase7: pruebas automatizadas con StepVerifier`
+
+
 
 
 

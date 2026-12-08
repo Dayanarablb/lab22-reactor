@@ -10,3 +10,22 @@ escenario=FASE5-CONCAT | evento=DATO_EMITIDO         | id=INC-003  | t= 909 ms |
 CONSUMIDOR_RECIBE -> INC-003 - CERRADA
 escenario=FASE5-CONCAT | evento=FINALIZACION         | id=-        | t= 910 ms | hilo=parallel-3
 CONSUMIDOR_COMPLETA
+
+# =====================================================================
+# COMPARACION: misma demo con flatMap (mutacion temporal de la Fase 7)
+# Salida generada el 2026-12-07 21:55 con concatMap sustituido por flatMap.
+# Observe que los tres INICIO_CONSULTA ocurren casi al mismo tiempo (t=0)
+# y los DATO_EMITIDO llegan juntos alrededor de 200 ms: no hay orden.
+# =====================================================================
+escenario=FASE5-CONCAT | evento=SUSCRIPCION          | id=-        | t= 219 ms | hilo=main
+escenario=FASE5-CONCAT | evento=INICIO_CONSULTA      | id=INC-001  | t= 239 ms | hilo=main
+escenario=FASE5-CONCAT | evento=INICIO_CONSULTA      | id=INC-002  | t= 254 ms | hilo=main
+escenario=FASE5-CONCAT | evento=INICIO_CONSULTA      | id=INC-003  | t= 255 ms | hilo=main
+escenario=FASE5-CONCAT | evento=DATO_EMITIDO         | id=INC-001  | t= 478 ms | hilo=parallel-1 | detalle=INC-001 - ABIERTA
+CONSUMIDOR_RECIBE -> INC-001 - ABIERTA
+escenario=FASE5-CONCAT | evento=DATO_EMITIDO         | id=INC-002  | t= 483 ms | hilo=parallel-3 | detalle=INC-002 - EN_PROCESO
+CONSUMIDOR_RECIBE -> INC-002 - EN_PROCESO
+escenario=FASE5-CONCAT | evento=DATO_EMITIDO         | id=INC-003  | t= 483 ms | hilo=parallel-3 | detalle=INC-003 - CERRADA
+CONSUMIDOR_RECIBE -> INC-003 - CERRADA
+escenario=FASE5-CONCAT | evento=FINALIZACION         | id=-        | t= 485 ms | hilo=parallel-3
+CONSUMIDOR_COMPLETA
