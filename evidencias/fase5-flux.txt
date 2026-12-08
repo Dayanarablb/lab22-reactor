@@ -1,0 +1,12 @@
+escenario=FASE5-CONCAT | evento=SUSCRIPCION          | id=-        | t= 228 ms | hilo=main
+escenario=FASE5-CONCAT | evento=INICIO_CONSULTA      | id=INC-001  | t= 238 ms | hilo=main
+escenario=FASE5-CONCAT | evento=DATO_EMITIDO         | id=INC-001  | t= 480 ms | hilo=parallel-1 | detalle=INC-001 - ABIERTA
+CONSUMIDOR_RECIBE -> INC-001 - ABIERTA
+escenario=FASE5-CONCAT | evento=INICIO_CONSULTA      | id=INC-002  | t= 482 ms | hilo=parallel-1
+escenario=FASE5-CONCAT | evento=DATO_EMITIDO         | id=INC-002  | t= 692 ms | hilo=parallel-2 | detalle=INC-002 - EN_PROCESO
+CONSUMIDOR_RECIBE -> INC-002 - EN_PROCESO
+escenario=FASE5-CONCAT | evento=INICIO_CONSULTA      | id=INC-003  | t= 695 ms | hilo=parallel-2
+escenario=FASE5-CONCAT | evento=DATO_EMITIDO         | id=INC-003  | t= 909 ms | hilo=parallel-3 | detalle=INC-003 - CERRADA
+CONSUMIDOR_RECIBE -> INC-003 - CERRADA
+escenario=FASE5-CONCAT | evento=FINALIZACION         | id=-        | t= 910 ms | hilo=parallel-3
+CONSUMIDOR_COMPLETA

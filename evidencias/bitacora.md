@@ -304,5 +304,63 @@ del codigo.
 
 `fase4: implementacion de consultas asincronas con Mono`
 
+---
+
+## Fase 5. Flujo de resumenes con Flux, concatMap, map y doOn*
+
+**Fecha y hora:** 2026-12-07 21:57 (America/Guayaquil)
+
+### Actividades
+
+1. Se creo `FlujoResumenes` con la lista `IDS` en el orden obligatorio.
+2. `resumenes()` se construyo con:
+   `Flux.fromIterable(IDS) -> concatMap(servicio::consultar) -> map(Incidencia::resumen)`
+   y, al final, los cinco observadores `doOnSubscribe`, `doOnNext`,
+   `doOnComplete`, `doOnError` y `doOnCancel`.
+3. El metodo devuelve el Flux sin suscribirse; la suscripcion queda en el
+   consumidor.
+4. Se creo `DemoFase5Flujo` y se guardo la salida con concatMap.
+
+### Prediccion / hipotesis
+
+Cada `INICIO_CONSULTA` debia aparecer despues del `DATO_EMITIDO` anterior;
+los datos debian salir en el orden INC-001, INC-002, INC-003 y los tiempos
+debían crecer aproximadamente 200 ms entre consultas. Al final debia verse
+`FINALIZACION` y luego `CONSUMIDOR_COMPLETA`.
+
+### Resultado observado
+
+```
+escenario=FASE5-CONCAT | evento=SUSCRIPCION          | id=-        | t= 228 ms | hilo=main
+escenario=FASE5-CONCAT | evento=INICIO_CONSULTA      | id=INC-001  | t= 238 ms | hilo=main
+escenario=FASE5-CONCAT | evento=DATO_EMITIDO         | id=INC-001  | t= 480 ms | hilo=parallel-1 | detalle=INC-001 - ABIERTA
+CONSUMIDOR_RECIBE -> INC-001 - ABIERTA
+escenario=FASE5-CONCAT | evento=INICIO_CONSULTA      | id=INC-002  | t= 482 ms | hilo=parallel-1
+escenario=FASE5-CONCAT | evento=DATO_EMITIDO         | id=INC-002  | t= 692 ms | hilo=parallel-2 | detalle=INC-002 - EN_PROCESO
+CONSUMIDOR_RECIBE -> INC-002 - EN_PROCESO
+escenario=FASE5-CONCAT | evento=INICIO_CONSULTA      | id=INC-003  | t= 695 ms | hilo=parallel-2
+escenario=FASE5-CONCAT | evento=DATO_EMITIDO         | id=INC-003  | t= 909 ms | hilo=parallel-3 | detalle=INC-003 - CERRADA
+CONSUMIDOR_RECIBE -> INC-003 - CERRADA
+escenario=FASE5-CONCAT | evento=FINALIZACION         | id=-        | t= 910 ms | hilo=parallel-3
+CONSUMIDOR_COMPLETA
+```
+
+El orden se cumplio. Las diferencias entre datos sucesivos fueron 212 ms,
+217 ms y 214 ms; el primer tramo incluyo el sobrecosto de inicializacion de
+Reactor ya explicado en la Fase 3. Nunca se solaparon dos consultas: cada
+`INICIO_CONSULTA` ocurre despues del `DATO_EMITIDO` previo.
+
+La comparacion con flatMap se realizara en la Fase 7 (prueba de mutacion) y
+su salida se anexara a `evidencias/fase5-flux.txt`.
+
+### Evidencia generada
+
+- `evidencias/fase5-flux.txt` (parte con concatMap)
+
+### Commit
+
+`fase5: implementacion del flujo reactivo con Flux y concatMap`
+
+
 
 
