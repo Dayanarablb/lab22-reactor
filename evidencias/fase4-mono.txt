@@ -1,0 +1,12 @@
+=== 1) Definir la consulta NO la ejecuta ===
+Mono definido: true
+Lineas de traza tras definir: 0
+
+=== 2) Consulta NORMAL de INC-001 ===
+escenario=FASE4-NORMAL | evento=INICIO_CONSULTA      | id=INC-001  | t= 218 ms | hilo=main
+CONSUMIDOR_RECIBE -> INC-001 - ABIERTA
+CONSUMIDOR_COMPLETA
+
+=== 3) Consulta FALLO_INC_002 de INC-002 ===
+escenario=FASE4-FALLO | evento=INICIO_CONSULTA      | id=INC-002  | t=   0 ms | hilo=main
+CONSUMIDOR_ERROR  -> IllegalStateException: Consulta fallida: INC-002

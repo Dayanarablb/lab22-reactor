@@ -225,4 +225,84 @@ puede mostrar ese sobrecosto y las siguientes creceran de 200 en 200 ms.
 
 `fase3: modelo de incidencias y sistema de trazas`
 
+---
+
+## Fase 4. Consulta simulada con Mono y demora no bloqueante
+
+**Fecha y hora:** 2026-12-07 21:53 (America/Guayaquil)
+
+### Actividades
+
+1. Se creo `ModoSimulacion` con NORMAL y FALLO_INC_002.
+2. Se creo `ServicioIncidencias` con el mapa inmutable de las tres
+   incidencias, la demora `DEMORA = 200 ms` y el identificador que falla.
+3. `buscar(id)` devuelve siempre un Mono:
+   - `Mono.error(new IllegalStateException("Consulta fallida: " + id))` en
+     modo FALLO_INC_002 para INC-002;
+   - `Mono.just(incidencia)` si el id existe;
+   - `Mono.error(new NoSuchElementException(...))` si no existe.
+4. `consultar(id)` se implemento como
+   `Mono.delay(DEMORA).flatMap(t -> buscar(id)).doOnSubscribe(...)`.
+5. Se creo `DemoFase4Mono` para verificar la perezosidad y las dos consultas.
+
+### Por que buscar va dentro de flatMap
+
+`buscar(id)` debe ejecutarse **despues** de la demora. Si se llamara antes,
+`Mono.just(DATOS.get(id))` se evaluaria al construir la consulta (y
+`DATOS.get` podria devolver null, lo que `Mono.just` no acepta). Con
+`flatMap`, la busqueda se construye y suscribe solo cuando `Mono.delay` emite
+su tick, es decir, cuando termina la espera.
+
+### Comando ejecutado
+
+```powershell
+& $mvn -q compile exec:java '-Dexec.mainClass=ec.edu.espe.pa.reactivo.demo.DemoFase4Mono'
+```
+
+### Prediccion / hipotesis
+
+- Al definir `consultar("INC-001")` sin suscribirse, la traza debia quedar
+  vacia.
+- Al suscribirse, `INICIO_CONSULTA` debia salir en main y el valor de
+  INC-001 debia llegar unos 200 ms despues en un hilo `parallel-N`.
+- En modo FALLO_INC_002, INC-002 debia emitir `IllegalStateException` con el
+  mensaje `Consulta fallida: INC-002`, sin lanzar la excepcion desde el
+  metodo.
+
+### Resultado observado
+
+```
+=== 1) Definir la consulta NO la ejecuta ===
+Mono definido: true
+Lineas de traza tras definir: 0
+
+=== 2) Consulta NORMAL de INC-001 ===
+escenario=FASE4-NORMAL | evento=INICIO_CONSULTA      | id=INC-001  | t= 218 ms | hilo=main
+CONSUMIDOR_RECIBE -> INC-001 - ABIERTA
+CONSUMIDOR_COMPLETA
+
+=== 3) Consulta FALLO_INC_002 de INC-002 ===
+escenario=FASE4-FALLO | evento=INICIO_CONSULTA      | id=INC-002  | t=   0 ms | hilo=main
+CONSUMIDOR_ERROR  -> IllegalStateException: Consulta fallida: INC-002
+```
+
+La perezosidad se confirmo: 0 lineas antes de suscribirse. El error viajo
+como senal y fue consumido por el segundo argumento de `subscribe`, sin
+excepcion no controlada.
+
+Se observo que el primer `INICIO_CONSULTA` marco 218 ms de tiempo relativo
+aunque ocurre al suscribirse. La causa es el costo de inicializacion de las
+clases de Reactor en la primera suscripcion de la JVM; en la segunda consulta
+el mismo evento marco 0 ms. Esto no es una espera bloqueante de 218 ms dentro
+del codigo.
+
+### Evidencia generada
+
+- `evidencias/fase4-mono.txt`
+
+### Commit
+
+`fase4: implementacion de consultas asincronas con Mono`
+
+
 
