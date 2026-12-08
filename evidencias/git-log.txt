@@ -1,0 +1,67 @@
+HISTORIAL DE COMMITS
+Fecha: 2026-12-07 22:02:57 -05:00
+
+c2987e1 (HEAD -> main) fase8: documentacion y organizacion de evidencias
+ GUIA_CAPTURAS_EVIDENCIAS.md        | 381 ++++++++++++++++++++++++
+ README.md                          | 591 +++++++++++++++++++++++++++++++++++++
+ evidencias/bitacora.md             |  58 ++++
+ evidencias/estructura-proyecto.txt |  34 +++
+ scripts/mvn21.cmd                  |  38 +++
+ 5 files changed, 1102 insertions(+)
+6feeb49 fase7: pruebas automatizadas con StepVerifier
+ evidencias/bitacora.md                             |  89 ++++++++++++
+ evidencias/fase5-flux.txt                          |  19 +++
+ evidencias/mutacion-flatmap.txt                    | 142 ++++++++++++++++++++
+ evidencias/mvn-test.txt                            |  70 ++++++++++
+ .../edu/espe/pa/reactivo/FlujoResumenesTest.java   | 149 +++++++++++++++++++++
+ .../espe/pa/reactivo/ServicioIncidenciasTest.java  |  76 +++++++++++
+ 6 files changed, 545 insertions(+)
+f7d10c2 fase6: ejecucion de escenarios de exito error y cancelacion
+ evidencias/bitacora.md                         |  89 +++++++++++++++++
+ evidencias/traza-cancelacion.txt               |  13 +++
+ evidencias/traza-error.txt                     |  13 +++
+ evidencias/traza-exito.txt                     |  18 ++++
+ src/main/java/ec/edu/espe/pa/reactivo/App.java | 127 +++++++++++++++++++++++++
+ 5 files changed, 260 insertions(+)
+601bdf0 fase5: implementacion del flujo reactivo con Flux y concatMap
+ evidencias/bitacora.md                             | 58 ++++++++++++++
+ evidencias/fase5-flux.txt                          | 12 +++
+ .../edu/espe/pa/reactivo/demo/DemoFase5Flujo.java  | 44 +++++++++++
+ .../edu/espe/pa/reactivo/flujo/FlujoResumenes.java | 92 ++++++++++++++++++++++
+ 4 files changed, 206 insertions(+)
+538e616 fase4: implementacion de consultas asincronas con Mono
+ evidencias/bitacora.md                             |  80 +++++++++++++++
+ evidencias/fase4-mono.txt                          |  12 +++
+ .../edu/espe/pa/reactivo/demo/DemoFase4Mono.java   |  72 ++++++++++++++
+ .../espe/pa/reactivo/servicio/ModoSimulacion.java  |  17 ++++
+ .../pa/reactivo/servicio/ServicioIncidencias.java  | 107 +++++++++++++++++++++
+ 5 files changed, 288 insertions(+)
+5ec141e fase3: modelo de incidencias y sistema de trazas
+ evidencias/bitacora.md                             |  64 ++++++++++++
+ evidencias/fase3-traza.txt                         |   6 ++
+ .../edu/espe/pa/reactivo/demo/DemoFase3Traza.java  | 101 ++++++++++++++++++
+ .../espe/pa/reactivo/modelo/EstadoIncidencia.java  |  19 ++++
+ .../ec/edu/espe/pa/reactivo/modelo/Incidencia.java |  42 ++++++++
+ .../java/ec/edu/espe/pa/reactivo/traza/Traza.java  | 116 +++++++++++++++++++++
+ 6 files changed, 348 insertions(+)
+5445fcf fase2: demostracion de Mono Flux y senales
+ evidencias/bitacora.md                             |  79 +++++++++++++++
+ evidencias/demostracion.txt                        |  26 +++++
+ pom.xml                                            |   6 +-
+ .../java/ec/edu/espe/pa/reactivo/Demostracion.java | 112 +++++++++++++++++++++
+ 4 files changed, 222 insertions(+), 1 deletion(-)
+d36ea87 fase1: configuracion del proyecto Maven y Reactor
+ .gitignore                                         |   19 +
+ evidencias/bitacora.md                             |   85 ++
+ evidencias/dependency-tree.txt                     | 1285 ++++++++++++++++++++
+ evidencias/entorno.txt                             |    7 +
+ pom.xml                                            |  101 ++
+ .../espe/pa/reactivo/ReactorDisponibleTest.java    |   30 +
+ 6 files changed, 1527 insertions(+)
+
+REMOTOS
+origin	https://github.com/Daynarablb/lab22-reactor.git (fetch)
+origin	https://github.com/Daynarablb/lab22-reactor.git (push)
+
+ESTADO ANTES DEL COMMIT DE ESTA EVIDENCIA
+?? evidencias/git-log.txt
