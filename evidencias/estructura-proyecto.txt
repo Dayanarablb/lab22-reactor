@@ -1,0 +1,34 @@
+ESTRUCTURA DEL PROYECTO
+Fecha: 2026-12-07 22:02:11 -05:00
+
+pom.xml
+README.md
+GUIA_CAPTURAS_EVIDENCIAS.md
+.gitignore
+evidencias\bitacora.md
+evidencias\demostracion.txt
+evidencias\dependency-tree.txt
+evidencias\entorno.txt
+evidencias\fase3-traza.txt
+evidencias\fase4-mono.txt
+evidencias\fase5-flux.txt
+evidencias\mutacion-flatmap.txt
+evidencias\mvn-test.txt
+evidencias\traza-cancelacion.txt
+evidencias\traza-error.txt
+evidencias\traza-exito.txt
+scripts\mvn21.cmd
+src\main\java\ec\edu\espe\pa\reactivo\App.java
+src\main\java\ec\edu\espe\pa\reactivo\demo\DemoFase3Traza.java
+src\main\java\ec\edu\espe\pa\reactivo\demo\DemoFase4Mono.java
+src\main\java\ec\edu\espe\pa\reactivo\demo\DemoFase5Flujo.java
+src\main\java\ec\edu\espe\pa\reactivo\Demostracion.java
+src\main\java\ec\edu\espe\pa\reactivo\flujo\FlujoResumenes.java
+src\main\java\ec\edu\espe\pa\reactivo\modelo\EstadoIncidencia.java
+src\main\java\ec\edu\espe\pa\reactivo\modelo\Incidencia.java
+src\main\java\ec\edu\espe\pa\reactivo\servicio\ModoSimulacion.java
+src\main\java\ec\edu\espe\pa\reactivo\servicio\ServicioIncidencias.java
+src\main\java\ec\edu\espe\pa\reactivo\traza\Traza.java
+src\test\java\ec\edu\espe\pa\reactivo\FlujoResumenesTest.java
+src\test\java\ec\edu\espe\pa\reactivo\ReactorDisponibleTest.java
+src\test\java\ec\edu\espe\pa\reactivo\ServicioIncidenciasTest.java

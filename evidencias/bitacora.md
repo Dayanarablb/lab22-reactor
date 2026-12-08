@@ -537,6 +537,64 @@ Despues se restauro `concatMap` y se volvio a ejecutar `mvn clean test`:
 
 `fase7: pruebas automatizadas con StepVerifier`
 
+---
+
+## Fase 8. Documentación y organización de evidencias
+
+**Fecha y hora:** 2026-12-07 22:00 a 22:10 (America/Guayaquil)
+
+### Actividades
+
+1. Se redacto `README.md` con: datos generales, objetivos, requisitos,
+   tecnologias, estructura, descripcion de la solucion, comandos, resultados,
+   analisis, respuestas a las preguntas, bitacora resumida, evidencias,
+   registro de uso de IA, reflexion, preparacion del informe ESPE,
+   conclusiones, recomendaciones y referencias.
+2. Se redacto `GUIA_CAPTURAS_EVIDENCIAS.md` con 26 capturas ordenadas por fase:
+   archivo o comando, que debe verse, que demuestra y texto sugerido.
+3. Se agrego `scripts/mvn21.cmd` para ejecutar Maven con el JDK 21 del
+   laboratorio y que `mvn -v` muestre la version correcta en las capturas.
+4. Se genero `evidencias/estructura-proyecto.txt` con el arbol de archivos.
+5. Se ejecuto la verificacion final: `mvn clean test` con 7 pruebas correctas,
+   `git status`, `git log --oneline` y un nuevo intento de `git push`.
+
+### Verificacion final
+
+```
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+```
+
+El arbol del proyecto y el historial de commits se guardaron en
+`evidencias/estructura-proyecto.txt` y `evidencias/git-log.txt`.
+
+### Problema con el repositorio remoto
+
+`git push -u origin main` fallo con:
+
+```
+remote: Repository not found.
+fatal: repository 'https://github.com/Daynarablb/lab22-reactor.git/' not found
+```
+
+Posibles causas: el repositorio aun no existe en GitHub, el nombre o el usuario
+no coinciden, o la cuenta no tiene permisos. No se forzo el envio ni se
+sobrescribio nada. Los commits quedan en el repositorio local y el push debe
+repetirse cuando el repositorio exista y la autenticacion este configurada.
+
+### Evidencias generadas
+
+- `README.md`
+- `GUIA_CAPTURAS_EVIDENCIAS.md`
+- `scripts/mvn21.cmd`
+- `evidencias/estructura-proyecto.txt`
+- `evidencias/git-log.txt`
+
+### Commit
+
+`fase8: documentacion y organizacion de evidencias`
+
+
 
 
 
