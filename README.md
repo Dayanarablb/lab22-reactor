@@ -12,18 +12,16 @@ propagando errores y permitiendo la cancelación.
 | Asignatura | Programación Avanzada |
 | Práctica | Laboratorio 2.2 - Project Reactor |
 | Estudiante | Dayanara Bautista |
-| NRC | (ver carátula del informe) |
-| Fecha de ejecución | 2026-12-07 |
-| Repositorio | https://github.com/Daynarablb/lab22-reactor.git |
+| NRC | 32808 |
+| Fecha de ejecución | 2026-12-08 |
+| Repositorio | https://github.com/Dayanarablb/lab22-reactor.git |
 | Lenguaje | Java 21 |
 | Construcción | Maven 3.9+ |
 | Librerías | reactor-core, reactor-test, JUnit Jupiter |
 | Framework web | Ninguno (no se usa Spring Boot) |
 
-> El repositorio remoto debe existir y la cuenta debe tener permisos para que el
-> `push` funcione. Al momento de cerrar esta documentación los commits están en
-> el repositorio local; el envío a GitHub quedó pendiente por un error de
-> "repository not found" (ver sección 14).
+> El repositorio está publicado en la URL indicada. La rama `main` contiene el
+> historial de las ocho fases y el commit de documentación final.
 
 ## 2. Objetivos
 
@@ -73,49 +71,48 @@ Las versiones se gestionan con el BOM `reactor-bom:2025.0.9`, por lo que
 
 ```text
 lab22-reactor-bautista/
-├── pom.xml
-├── README.md
-├── GUIA_CAPTURAS_EVIDENCIAS.md
-├── .gitignore
-├── scripts/
-│   └── mvn21.cmd
-├── evidencias/
-│   ├── bitacora.md
-│   ├── entorno.txt
-│   ├── dependency-tree.txt
-│   ├── demostracion.txt
-│   ├── fase3-traza.txt
-│   ├── fase4-mono.txt
-│   ├── fase5-flux.txt
-│   ├── traza-exito.txt
-│   ├── traza-error.txt
-│   ├── traza-cancelacion.txt
-│   ├── mvn-test.txt
-│   ├── mutacion-flatmap.txt
-│   ├── estructura-proyecto.txt
-│   └── git-log.txt
-└── src/
-    ├── main/java/ec/edu/espe/pa/reactivo/
-    │   ├── App.java
-    │   ├── Demostracion.java
-    │   ├── demo/
-    │   │   ├── DemoFase3Traza.java
-    │   │   ├── DemoFase4Mono.java
-    │   │   └── DemoFase5Flujo.java
-    │   ├── flujo/
-    │   │   └── FlujoResumenes.java
-    │   ├── modelo/
-    │   │   ├── EstadoIncidencia.java
-    │   │   └── Incidencia.java
-    │   ├── servicio/
-    │   │   ├── ModoSimulacion.java
-    │   │   └── ServicioIncidencias.java
-    │   └── traza/
-    │       └── Traza.java
-    └── test/java/ec/edu/espe/pa/reactivo/
-        ├── FlujoResumenesTest.java
-        ├── ReactorDisponibleTest.java
-        └── ServicioIncidenciasTest.java
+|-- pom.xml
+|-- README.md
+|-- .gitignore
+|-- scripts/
+|   `-- mvn21.cmd
+|-- evidencias/
+|   |-- bitacora.md
+|   |-- entorno.txt
+|   |-- dependency-tree.txt
+|   |-- demostracion.txt
+|   |-- fase3-traza.txt
+|   |-- fase4-mono.txt
+|   |-- fase5-flux.txt
+|   |-- traza-exito.txt
+|   |-- traza-error.txt
+|   |-- traza-cancelacion.txt
+|   |-- mvn-test.txt
+|   |-- mutacion-flatmap.txt
+|   |-- estructura-proyecto.txt
+|   `-- git-log.txt
+`-- src/
+    |-- main/java/ec/edu/espe/pa/reactivo/
+    |   |-- App.java
+    |   |-- Demostracion.java
+    |   |-- demo/
+    |   |   |-- DemoFase3Traza.java
+    |   |   |-- DemoFase4Mono.java
+    |   |   `-- DemoFase5Flujo.java
+    |   |-- flujo/
+    |   |   `-- FlujoResumenes.java
+    |   |-- modelo/
+    |   |   |-- EstadoIncidencia.java
+    |   |   `-- Incidencia.java
+    |   |-- servicio/
+    |   |   |-- ModoSimulacion.java
+    |   |   `-- ServicioIncidencias.java
+    |   `-- traza/
+    |       `-- Traza.java
+    `-- test/java/ec/edu/espe/pa/reactivo/
+        |-- FlujoResumenesTest.java
+        |-- ReactorDisponibleTest.java
+        `-- ServicioIncidenciasTest.java
 ```
 
 ## 6. Descripción de la solución
@@ -205,41 +202,41 @@ Todos los comandos se ejecutan desde la raíz del proyecto en PowerShell.
 
 ```powershell
 # Verificar el entorno (debe mostrar Java 21)
-.\scripts\mvn21.cmd -v
+mvn -v
 
 # Dependencias de Reactor
-.\scripts\mvn21.cmd dependency:tree "-Dincludes=io.projectreactor"
+mvn dependency:tree "-Dincludes=io.projectreactor"
 
 # Compilar y ejecutar las siete pruebas
-.\scripts\mvn21.cmd clean test
+mvn clean test
 
 # Escenario de éxito
-.\scripts\mvn21.cmd -q compile exec:java '-Dexec.args=EXITO'
+mvn -q compile exec:java '-Dexec.args=EXITO'
 
 # Escenario de error
-.\scripts\mvn21.cmd -q compile exec:java '-Dexec.args=ERROR'
+mvn -q compile exec:java '-Dexec.args=ERROR'
 
 # Escenario de cancelación
-.\scripts\mvn21.cmd -q compile exec:java '-Dexec.args=CANCELACION'
+mvn -q compile exec:java '-Dexec.args=CANCELACION'
 
 # Demostraciones de las fases 2 a 5
-.\scripts\mvn21.cmd -q compile exec:java '-Dexec.mainClass=ec.edu.espe.pa.reactivo.Demostracion'
-.\scripts\mvn21.cmd -q compile exec:java '-Dexec.mainClass=ec.edu.espe.pa.reactivo.demo.DemoFase3Traza'
-.\scripts\mvn21.cmd -q compile exec:java '-Dexec.mainClass=ec.edu.espe.pa.reactivo.demo.DemoFase4Mono'
-.\scripts\mvn21.cmd -q compile exec:java '-Dexec.mainClass=ec.edu.espe.pa.reactivo.demo.DemoFase5Flujo'
+mvn -q compile exec:java '-Dexec.mainClass=ec.edu.espe.pa.reactivo.Demostracion'
+mvn -q compile exec:java '-Dexec.mainClass=ec.edu.espe.pa.reactivo.demo.DemoFase3Traza'
+mvn -q compile exec:java '-Dexec.mainClass=ec.edu.espe.pa.reactivo.demo.DemoFase4Mono'
+mvn -q compile exec:java '-Dexec.mainClass=ec.edu.espe.pa.reactivo.demo.DemoFase5Flujo'
 ```
 
-Si el lanzador de Maven respeta `JAVA_HOME` y este apunta a JDK 21, los mismos
-comandos funcionan cambiando `.\scripts\mvn21.cmd` por `mvn`.
+Si en este equipo `mvn -v` no muestra Java 21, usa `.\scripts\mvn21.cmd` en
+lugar de `mvn`; el script fuerza el JDK 21 del laboratorio.
 
 Para guardar una traza en evidencia:
 
 ```powershell
-.\scripts\mvn21.cmd -q compile exec:java '-Dexec.args=EXITO' > evidencias\traza-exito.txt
+mvn -q compile exec:java '-Dexec.args=EXITO' > evidencias\traza-exito.txt
 ```
 
-La guía completa de capturas, con el orden y el texto sugerido, está en
-[`GUIA_CAPTURAS_EVIDENCIAS.md`](GUIA_CAPTURAS_EVIDENCIAS.md).
+Las capturas de pantalla no se incluyen en el repositorio porque deben ser
+tomadas por el estudiante en su equipo.
 
 ## 8. Resultados obtenidos
 
@@ -508,9 +505,8 @@ La bitácora completa, con comandos y resultados, está en
 | `evidencias/git-log.txt` | Historial de commits |
 | `evidencias/bitacora.md` | Registro cronológico del proceso |
 
-Las capturas de pantalla personales se describen, en orden, en
-`GUIA_CAPTURAS_EVIDENCIAS.md`. Las capturas no se incluyen en el repositorio
-porque deben ser tomadas por el estudiante en su equipo.
+Las capturas de pantalla no se incluyen en el repositorio porque deben ser
+tomadas por el estudiante en su equipo.
 
 ## 14. Registro de uso de inteligencia artificial
 
@@ -522,7 +518,7 @@ porque deben ser tomadas por el estudiante en su equipo.
 | Sugerencias aplicadas | Estructura por fases, `Mono.delay` + `flatMap`, `concatMap` en el flujo, `doOn*`, `StepVerifier.withVirtualTime`, `PublisherProbe`, separación de evidencias |
 | Verificación realizada | `mvn clean test` (7/7), tres escenarios, mutación (3 fallos), restauración (7/7) |
 | Revisión del estudiante | Pendiente de revisión y explicación oral; el estudiante debe poder justificar cada operador |
-| Limitación | La IA no puede tomar capturas ni redactar la reflexión personal; además el `push` falló por falta de repositorio o credenciales |
+| Limitación | La IA no puede tomar capturas ni redactar la reflexión personal. El primer `push` falló porque la URL tenía el usuario `Daynarablb`; se corrigió a `Dayanarablb` y la rama se publicó correctamente |
 | Diferencia encontrada | La guía suponía que `take(3)` no cancelaba; en Reactor 3.8.9 sí cancela al alcanzar el límite. Se documentó y se añadió `take(4)` para mostrar el caso sin cancelación |
 
 ## 15. Reflexión sobre el proceso
@@ -545,7 +541,7 @@ debe redactarla el estudiante en su informe, a partir de su propia experiencia.
 | Introducción | Secciones 2 y 6.1-6.3 |
 | Objetivos | Sección 2 |
 | Marco teórico | Secciones 9.1-9.6 y referencias |
-| Procedimiento | Sección 7 y `GUIA_CAPTURAS_EVIDENCIAS.md` |
+| Procedimiento | Sección 7 y evidencias del repositorio |
 | Resultados y análisis | Sección 8 y bitácora |
 | Gráficos e imágenes | Capturas de la guía (las toma el estudiante) |
 | Discusión | Secciones 8.5, 9.2 y 9.4 |
@@ -571,7 +567,7 @@ debe redactarla el estudiante en su informe, a partir de su propia experiencia.
 - No usar `block()`, `sleep()` ni `subscribe()` dentro de la canalización.
 - Construir el flujo dentro del proveedor de `StepVerifier.withVirtualTime`.
 - Revisar el código antes de la defensa y poder explicar cada operador.
-- Crear el repositorio remoto o autenticarse en GitHub antes de hacer `push`.
+- Verificar el remoto con `git remote -v` antes de hacer `push`.
 
 ## 19. Referencias
 

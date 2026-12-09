@@ -17,3 +17,6 @@ Informe*.docx
 .DS_Store
 Thumbs.db
 *.log
+
+# Capturas locales del informe (no se versionan)
+capturas/

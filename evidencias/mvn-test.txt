@@ -1,6 +1,6 @@
-Comando: mvn clean test (implementacion restaurada con concatMap)
-Fecha: 2026-12-07 21:56:17 -05:00
-Java: 21.0.13.1 (Microsoft) / Maven 3.9.16
+Comando: mvn clean test (entrega final)
+Fecha: 2026-12-08 22:46:49 -05:00
+Java: 21 (Microsoft OpenJDK 21.0.13.1) / Maven 3.9.16
 
 [INFO] Scanning for projects...
 [INFO] 
@@ -50,13 +50,13 @@ escenario=EXITO | evento=DATO_EMITIDO         | id=INC-002  | t= 400 ms | hilo=m
 escenario=EXITO | evento=INICIO_CONSULTA      | id=INC-003  | t= 400 ms | hilo=main
 escenario=EXITO | evento=DATO_EMITIDO         | id=INC-003  | t= 600 ms | hilo=main | detalle=INC-003 - CERRADA
 escenario=EXITO | evento=FINALIZACION         | id=-        | t= 600 ms | hilo=main
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.255 s -- in ec.edu.espe.pa.reactivo.FlujoResumenesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.541 s -- in ec.edu.espe.pa.reactivo.FlujoResumenesTest
 [INFO] Running ec.edu.espe.pa.reactivo.ReactorDisponibleTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in ec.edu.espe.pa.reactivo.ReactorDisponibleTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in ec.edu.espe.pa.reactivo.ReactorDisponibleTest
 [INFO] Running ec.edu.espe.pa.reactivo.ServicioIncidenciasTest
 escenario=SERVICIO | evento=INICIO_CONSULTA      | id=INC-002  | t=   0 ms | hilo=main
 escenario=SERVICIO | evento=INICIO_CONSULTA      | id=INC-001  | t=   0 ms | hilo=main
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in ec.edu.espe.pa.reactivo.ServicioIncidenciasTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in ec.edu.espe.pa.reactivo.ServicioIncidenciasTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -65,6 +65,6 @@ escenario=SERVICIO | evento=INICIO_CONSULTA      | id=INC-001  | t=   0 ms | hil
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  8.947 s
-[INFO] Finished at: 2026-12-07T21:56:28-05:00
+[INFO] Total time:  5.166 s
+[INFO] Finished at: 2026-12-08T22:46:56-05:00
 [INFO] ------------------------------------------------------------------------

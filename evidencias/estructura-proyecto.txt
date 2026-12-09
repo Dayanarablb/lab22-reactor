@@ -1,17 +1,18 @@
-ESTRUCTURA DEL PROYECTO
-Fecha: 2026-12-07 22:02:11 -05:00
+ESTRUCTURA DEL PROYECTO (ENTREGA FINAL)
+Fecha: 2026-12-08 22:47:04 -05:00
 
 pom.xml
 README.md
-GUIA_CAPTURAS_EVIDENCIAS.md
 .gitignore
 evidencias\bitacora.md
 evidencias\demostracion.txt
 evidencias\dependency-tree.txt
 evidencias\entorno.txt
+evidencias\estructura-proyecto.txt
 evidencias\fase3-traza.txt
 evidencias\fase4-mono.txt
 evidencias\fase5-flux.txt
+evidencias\git-log.txt
 evidencias\mutacion-flatmap.txt
 evidencias\mvn-test.txt
 evidencias\traza-cancelacion.txt

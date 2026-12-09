@@ -5,7 +5,7 @@
 - **Asignatura:** Programacion Avanzada (NRC 32808)
 - **Practica:** Laboratorio 2.2 - Flujos asincronos con Project Reactor
 - **Estudiante:** Dayana Bautista
-- **Repositorio:** https://github.com/Daynarablb/lab22-reactor.git
+- **Repositorio:** https://github.com/Dayanarablb/lab22-reactor.git
 - **Fecha de inicio:** 2026-12-07
 - **Sistema:** Windows 11, JDK 21.0.13 (Microsoft Build of OpenJDK), Maven 3.9.16
 - **Paquete base:** `ec.edu.espe.pa.reactivo`
@@ -585,7 +585,7 @@ repetirse cuando el repositorio exista y la autenticacion este configurada.
 ### Evidencias generadas
 
 - `README.md`
-- `GUIA_CAPTURAS_EVIDENCIAS.md`
+- `GUIA_CAPTURAS_EVIDENCIAS.md` (eliminada en el cierre de entrega)
 - `scripts/mvn21.cmd`
 - `evidencias/estructura-proyecto.txt`
 - `evidencias/git-log.txt`
@@ -600,3 +600,40 @@ repetirse cuando el repositorio exista y la autenticacion este configurada.
 
 
 
+
+---
+
+## Correccion final del repositorio y cierre de entrega
+
+**Fecha y hora:** 2026-12-08 21:40 (America/Guayaquil)
+
+### Correccion aplicada
+
+El error `Repository not found` no era de credenciales: la URL tenia el usuario
+`Daynarablb`, pero el repositorio correcto esta en `Dayanarablb`. Se corrigio el
+remoto y se publico la rama:
+
+```powershell
+git remote set-url origin https://github.com/Dayanarablb/lab22-reactor.git
+git push -u origin main
+```
+
+Resultado: la rama `main` quedo publicada y `git ls-remote origin
+refs/heads/main` devuelve el commit final. El repositorio es:
+https://github.com/Dayanarablb/lab22-reactor
+
+### Limpieza de la entrega
+
+- Se elimino `GUIA_CAPTURAS_EVIDENCIAS.md` de la entrega final.
+- Los comandos de reproduccion y las secciones de codigo quedaron en
+  `README.md` y en esta bitacora.
+- La carpeta `target/` no se versiona ni se incluye en el ZIP; se genera al
+  ejecutar Maven.
+- Se actualizaron `README.md`, la estructura del proyecto y el historial de
+  commits para reflejar el estado final.
+
+### Verificacion
+
+Se ejecuto `mvn clean test` con 7 pruebas correctas y se probo el proyecto en
+una carpeta nueva sin `target/`, con el mismo resultado. El ZIP debe contener
+`pom.xml`, `src/`, `evidencias/` y `README.md`, sin `target/` ni `.git/`.
