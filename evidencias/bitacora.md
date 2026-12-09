@@ -2,7 +2,7 @@
 
 ## Datos generales
 
-- **Asignatura:** Programacion Avanzada (NRC 32808)
+- **Asignatura:** Programacion Avanzada (NRC 32821)
 - **Practica:** Laboratorio 2.2 - Flujos asincronos con Project Reactor
 - **Estudiante:** Dayana Bautista
 - **Repositorio:** https://github.com/Dayanarablb/lab22-reactor.git

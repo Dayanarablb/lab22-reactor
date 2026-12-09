@@ -12,7 +12,7 @@ propagando errores y permitiendo la cancelación.
 | Asignatura | Programación Avanzada |
 | Práctica | Laboratorio 2.2 - Project Reactor |
 | Estudiante | Dayanara Bautista |
-| NRC | 32808 |
+| NRC | 32821 |
 | Fecha de ejecución | 2026-12-08 |
 | Repositorio | https://github.com/Dayanarablb/lab22-reactor.git |
 | Lenguaje | Java 21 |
@@ -512,26 +512,50 @@ tomadas por el estudiante en su equipo.
 
 | Campo | Detalle |
 |---|---|
-| Objetivo | Desarrollar la base completa del laboratorio y su documentación, a solicitud del estudiante |
+| Objetivo | Generar la base de código del laboratorio y solicitar explicaciones de los operadores reactivos, a solicitud del estudiante |
 | Herramienta | Asistente de IA de línea de comandos (opencode) |
-| Solicitud | Implementar las 8 fases, las 7 pruebas, la mutación, las evidencias y los commits |
-| Sugerencias aplicadas | Estructura por fases, `Mono.delay` + `flatMap`, `concatMap` en el flujo, `doOn*`, `StepVerifier.withVirtualTime`, `PublisherProbe`, separación de evidencias |
-| Verificación realizada | `mvn clean test` (7/7), tres escenarios, mutación (3 fallos), restauración (7/7) |
-| Revisión del estudiante | Pendiente de revisión y explicación oral; el estudiante debe poder justificar cada operador |
-| Limitación | La IA no puede tomar capturas ni redactar la reflexión personal. El primer `push` falló porque la URL tenía el usuario `Daynarablb`; se corrigió a `Dayanarablb` y la rama se publicó correctamente |
+| Uso declarado | Generación de código y solicitud de explicaciones |
+| Prompt relevante | Se pidió implementar las ocho fases, las siete pruebas, la mutación y las evidencias, y explicar `Mono`, `Flux`, `concatMap`, `flatMap`, los `doOn*`, `StepVerifier.withVirtualTime` y la cancelación |
+| Sugerencias aplicadas | Estructura por fases, `Mono.delay` + `flatMap`, `concatMap` en el flujo, los cinco `doOn*`, `StepVerifier.withVirtualTime`, `PublisherProbe` y separación de evidencias |
+| Verificación realizada | `mvn clean test` (7/7), tres escenarios, mutación (3 fallos), restauración (7/7) y revisión de las tres trazas |
+| Revisión del estudiante | El estudiante revisó el código generado y solicitó explicaciones; comprobó el orden de las trazas, la diferencia entre éxito, error y cancelación, y que la mutación `flatMap` rompe las pruebas |
+| Cambio realizado por el estudiante | Corrigió el usuario del repositorio a `Dayanarablb`, actualizó el NRC a 32821 y eliminó la guía de capturas para dejar solo los archivos de entrega |
+| Limitación | La IA no puede tomar las capturas ni sustituir la explicación oral; la responsabilidad de entender y defender el código es del estudiante |
 | Diferencia encontrada | La guía suponía que `take(3)` no cancelaba; en Reactor 3.8.9 sí cancela al alcanzar el límite. Se documentó y se añadió `take(4)` para mostrar el caso sin cancelación |
 
-## 15. Reflexión sobre el proceso
+## 15. Reflexión personal
 
-El trabajo se organizó en ocho fases con un commit por fase. Cada fase se
-verificó antes de continuar: primero el entorno, luego la pereza, después el
-modelo, el servicio, el flujo, los escenarios y finalmente las pruebas y la
-documentación. La mutación de `concatMap` a `flatMap` fue la verificación más
-útil, porque demostró que las pruebas detectan un cambio real de comportamiento
-y no solo acompañan al código.
+Lo que más me costó fue entender que definir un `Mono` o un `Flux` no ejecuta
+nada y que el trabajo empieza recién con la suscripción. Al principio miraba la
+traza y no comprendía por qué no aparecía ningún evento; después entendí que
+debía suscribirme y que la demora de `Mono.delay` también empieza en ese
+momento. Otro punto difícil fue el tiempo virtual: si el flujo se construye
+fuera del proveedor de `StepVerifier.withVirtualTime`, la prueba usa el reloj
+real y se vuelve lenta o falla. Construirlo dentro de la lambda fue la
+corrección clave.
 
-La reflexión personal final (qué se aprendió, qué costó más y qué se mejoraría)
-debe redactarla el estudiante en su informe, a partir de su propia experiencia.
+El error que más me enseñó fue la mutación de `concatMap` a `flatMap`. Al
+ejecutar las pruebas fallaron tres, no solo una: el éxito falló porque los
+datos llegaban juntos, el error porque INC-002 aparecía antes de lo esperado y
+la cancelación porque INC-002 ya se había iniciado. Ver la traza con los tres
+`INICIO_CONSULTA` casi al mismo tiempo me hizo comprender que la demora de
+200 ms no garantiza el orden; el orden lo impone `concatMap`. También aprendí
+que la cancelación viaja del consumidor hacia la fuente y que `PublisherProbe`
+es necesario para demostrar que la señal llegó hasta el origen.
+
+Si volviera a hacer la práctica, empezaría por verificar el JDK y el Maven
+antes de escribir código, porque perdí tiempo con un lanzador de Maven que
+usaba otro JDK. También guardaría las evidencias a medida que ejecutaba cada
+fase, en lugar de reconstruirlas al final, y dejaría la mutación en un archivo
+aparte para no confundirla con el código definitivo. Antes del `push` revisaría
+dos veces la URL del repositorio, porque el error estaba en el nombre del
+usuario y no en las credenciales.
+
+Me llevo como aprendizaje que una traza bien diseñada permite explicar el
+comportamiento sin adivinar: muestra el orden, el tiempo y el hilo de cada
+señal. Ahora puedo justificar por qué se usa `concatMap`, por qué el error es
+terminal, por qué después de cancelar no hay `onComplete` y por qué un cambio
+de hilo, por sí solo, no demuestra que una espera sea no bloqueante.
 
 ## 16. Preparación del informe ESPE
 

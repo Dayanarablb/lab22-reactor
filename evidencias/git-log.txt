@@ -1,8 +1,11 @@
 HISTORIAL DE COMMITS (ENTREGA FINAL)
-Fecha: 2026-12-08 22:48:43 -05:00
+Fecha: 2026-12-08 23:00:14 -05:00
 Nota: el commit que contiene este archivo es posterior y no aparece en el listado.
 
-d49f689 (HEAD -> main) entrega: limpieza final y README para Moodle
+eb81e66 (HEAD -> main, origin/main) docs: registrar historial final de commits
+ evidencias/git-log.txt | 26 +++++++++++++++++++-------
+ 1 file changed, 19 insertions(+), 7 deletions(-)
+d49f689 entrega: limpieza final y README para Moodle
  .gitignore                         |   3 +
  GUIA_CAPTURAS_EVIDENCIAS.md        | 381 -------------------------------------
  README.md                          | 138 +++++++-------
@@ -10,7 +13,7 @@ d49f689 (HEAD -> main) entrega: limpieza final y README para Moodle
  evidencias/estructura-proyecto.txt |   7 +-
  evidencias/mvn-test.txt            |  16 +-
  6 files changed, 121 insertions(+), 465 deletions(-)
-6a8c455 (origin/main) docs: registrar historial de commits y verificacion final
+6a8c455 docs: registrar historial de commits y verificacion final
  evidencias/git-log.txt | 67 ++++++++++++++++++++++++++++++++++++++++++++++++++
  1 file changed, 67 insertions(+)
 c2987e1 fase8: documentacion y organizacion de evidencias
@@ -74,6 +77,3 @@ d36ea87 fase1: configuracion del proyecto Maven y Reactor
 REMOTOS
 origin	https://github.com/Dayanarablb/lab22-reactor.git (fetch)
 origin	https://github.com/Dayanarablb/lab22-reactor.git (push)
-
-ESTADO
- M evidencias/git-log.txt
