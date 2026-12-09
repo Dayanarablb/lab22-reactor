@@ -1,7 +1,19 @@
-HISTORIAL DE COMMITS
-Fecha: 2026-12-07 22:02:57 -05:00
+HISTORIAL DE COMMITS (ENTREGA FINAL)
+Fecha: 2026-12-08 22:48:43 -05:00
+Nota: el commit que contiene este archivo es posterior y no aparece en el listado.
 
-c2987e1 (HEAD -> main) fase8: documentacion y organizacion de evidencias
+d49f689 (HEAD -> main) entrega: limpieza final y README para Moodle
+ .gitignore                         |   3 +
+ GUIA_CAPTURAS_EVIDENCIAS.md        | 381 -------------------------------------
+ README.md                          | 138 +++++++-------
+ evidencias/bitacora.md             |  41 +++-
+ evidencias/estructura-proyecto.txt |   7 +-
+ evidencias/mvn-test.txt            |  16 +-
+ 6 files changed, 121 insertions(+), 465 deletions(-)
+6a8c455 (origin/main) docs: registrar historial de commits y verificacion final
+ evidencias/git-log.txt | 67 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+c2987e1 fase8: documentacion y organizacion de evidencias
  GUIA_CAPTURAS_EVIDENCIAS.md        | 381 ++++++++++++++++++++++++
  README.md                          | 591 +++++++++++++++++++++++++++++++++++++
  evidencias/bitacora.md             |  58 ++++
@@ -60,8 +72,8 @@ d36ea87 fase1: configuracion del proyecto Maven y Reactor
  6 files changed, 1527 insertions(+)
 
 REMOTOS
-origin	https://github.com/Daynarablb/lab22-reactor.git (fetch)
-origin	https://github.com/Daynarablb/lab22-reactor.git (push)
+origin	https://github.com/Dayanarablb/lab22-reactor.git (fetch)
+origin	https://github.com/Dayanarablb/lab22-reactor.git (push)
 
-ESTADO ANTES DEL COMMIT DE ESTA EVIDENCIA
-?? evidencias/git-log.txt
+ESTADO
+ M evidencias/git-log.txt
